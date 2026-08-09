@@ -27,6 +27,17 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;background:v
 .filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:12px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.catalog{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.row,.row3,.filters{grid-template-columns:1fr}.catalog{grid-template-columns:1fr}}
 @media print{header,nav,.no-print{display:none!important}.view{display:none!important}.view.active#quote{display:block!important}.card{box-shadow:none;border:0}.layout{display:block}}
+
+.workbox{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fafafa}
+.taskgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.task{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700}
+.task input{width:auto}
+.statusbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.status{border:0;border-radius:18px;padding:7px 11px;font-weight:800;background:var(--soft)}
+.status.active{background:#171717;color:#fff}
+.tile img{background:#f4f4f4}
+@media(max-width:520px){.taskgrid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -53,6 +64,32 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;background:v
 <label>Población</label><input id="qtown"><label>Tipo de trabajo</label>
 <div class="segment"><label><input type="radio" name="qtype" value="Pieza nueva" checked><span>✨ Pieza nueva</span></label><label><input type="radio" name="qtype" value="Arreglo"><span>🔧 Arreglo</span></label></div>
 <label>Descripción</label><textarea id="qdesc" placeholder="Describe la pieza o el trabajo..."></textarea>
+<label>🔧 Qué tengo que hacer</label>
+<div class="workbox">
+  <div class="taskgrid">
+    <label class="task"><input type="checkbox" value="Soldar"> Soldar</label>
+    <label class="task"><input type="checkbox" value="Cambiar anillas"> Cambiar anillas</label>
+    <label class="task"><input type="checkbox" value="Cambiar cierre"> Cambiar cierre</label>
+    <label class="task"><input type="checkbox" value="Reparar cadena"> Reparar cadena</label>
+    <label class="task"><input type="checkbox" value="Pulir"> Pulir</label>
+    <label class="task"><input type="checkbox" value="Limpiar"> Limpiar</label>
+    <label class="task"><input type="checkbox" value="Entallar"> Entallar</label>
+    <label class="task"><input type="checkbox" value="Ajustar medida"> Ajustar medida</label>
+    <label class="task"><input type="checkbox" value="Engastar"> Engastar</label>
+    <label class="task"><input type="checkbox" value="Baño de plata"> Baño de plata</label>
+    <label class="task"><input type="checkbox" value="Baño de oro"> Baño de oro</label>
+    <label class="task"><input type="checkbox" value="Rehacer pieza"> Rehacer pieza</label>
+  </div>
+  <label>Otros / explicación detallada</label>
+  <textarea id="qwork" placeholder="Ej.: Cambiar dos anillas, soldar la cadena y pulir la medalla..."></textarea>
+  <label>Estado</label>
+  <div class="statusbar">
+    <button type="button" class="status active" data-status="Pendiente">Pendiente</button>
+    <button type="button" class="status" data-status="En curso">En curso</button>
+    <button type="button" class="status" data-status="Terminado">Terminado</button>
+    <button type="button" class="status" data-status="Entregado">Entregado</button>
+  </div>
+</div>
 </div>
 <div class="card"><h2>Materiales y fornituras</h2><div id="materials"></div><div class="toolbar no-print"><button class="btn dark" id="addMaterial">+ Material</button><button class="btn" id="chooseFitting">🔩 Elegir fornitura</button></div></div>
 </div>
@@ -66,12 +103,12 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;background:v
 
 <section id="catalog" class="view">
 <div class="card"><h2>🔩 Catálogo visual de fornituras</h2>
-<div class="notice"><b>Las fornituras de ejemplo ya vienen incorporadas.</b> Puedes pulsar «Usar en presupuesto» y se añaden directamente.</div>
-<div class="filters"><input id="catalogSearch" placeholder="🔎 Buscar fornitura"><select id="catalogMetal"><option value="">Todos los metales</option><option>Plata</option><option>Oro</option></select><select id="catalogCategory"><option value="">Todas las categorías</option><option>Anillas</option><option>Cierres</option><option>Argollas</option><option>Cadena</option><option>Medallas</option><option>Broches</option></select></div>
+<div class="notice"><b>Catálogo visual con fotografías reales.</b> Pulsa «Usar en presupuesto» y la pieza se añade automáticamente con referencia, medida, material, foto, precio y cantidad.</div>
+<div class="filters"><input id="catalogSearch" placeholder="🔎 Buscar fornitura"><select id="catalogMetal"><option value="">Todos los metales</option><option>Plata</option><option>Oro</option></select><select id="catalogCategory"><option value="">Todas las categorías</option><option>Anillas</option><option>Argollas</option><option>Cierres</option><option>Reasas</option><option>Cadena</option><option>Terminales</option><option>Ganchos</option><option>Chatones</option><option>Medallas</option><option>Broches</option><option>Beads</option></select></div>
 <div id="catalogGrid" class="catalog"></div></div>
 <div class="card"><h2>➕ Añadir una fornitura propia</h2>
 <div class="row3"><div><label>Nombre</label><input id="fName"></div><div><label>Referencia</label><input id="fRef"></div><div><label>Material</label><select id="fMetal"><option>Plata</option><option>Oro</option></select></div></div>
-<div class="row3"><div><label>Categoría</label><select id="fCategory"><option>Anillas</option><option>Cierres</option><option>Argollas</option><option>Cadena</option><option>Medallas</option><option>Broches</option><option>Otras</option></select></div><div><label>Medidas</label><input id="fSize"></div><div><label>Precio/unidad (€)</label><input id="fPrice" type="number" step=".01"></div></div>
+<div class="row3"><div><label>Categoría</label><select id="fCategory"><option>Anillas</option><option>Argollas</option><option>Cierres</option><option>Reasas</option><option>Cadena</option><option>Terminales</option><option>Ganchos</option><option>Chatones</option><option>Medallas</option><option>Broches</option><option>Beads</option><option>Otras</option></select></div><div><label>Medidas</label><input id="fSize"></div><div><label>Precio/unidad (€)</label><input id="fPrice" type="number" step=".01"></div></div>
 <label>Foto</label><input id="fPhoto" type="file" accept="image/*"><img id="photoPreview" class="hidden" style="width:120px;height:120px;object-fit:cover;border-radius:15px;margin-top:7px">
 <button class="btn dark wide" id="saveFitting">Guardar fornitura</button>
 </div></section>
@@ -84,35 +121,45 @@ const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString(
 const K={fits:"orf_fits_catalog_v1",quotes:"orf_quotes_v1",prices:"orf_prices_v1"};
 let custom=JSON.parse(localStorage.getItem(K.fits)||"[]"), quotes=JSON.parse(localStorage.getItem(K.quotes)||"[]"), materials=[];
 let prices=Object.assign({silver:1,gold:70,brass:.01},JSON.parse(localStorage.getItem(K.prices)||"{}"));
+
 const built=[
-{name:"Anilla redonda",ref:"AN-R-06",metal:"Plata",cat:"Anillas",size:"6 × 1 mm",price:0.35,icon:"⭕"},
-{name:"Anilla ovalada",ref:"AN-O-08",metal:"Plata",cat:"Anillas",size:"8 × 1 mm",price:0.45,icon:"⬭"},
-{name:"Argolla abierta",ref:"AR-08",metal:"Plata",cat:"Argollas",size:"8 mm",price:0.50,icon:"◯"},
-{name:"Argolla cerrada",ref:"AR-C-10",metal:"Plata",cat:"Argollas",size:"10 mm",price:0.65,icon:"⭕"},
-{name:"Cierre mosquetón",ref:"CM-10",metal:"Plata",cat:"Cierres",size:"10 mm",price:1.50,icon:"🔗"},
-{name:"Cierre langosta",ref:"CL-08",metal:"Plata",cat:"Cierres",size:"8 mm",price:1.25,icon:"🔒"},
-{name:"Cierre de reasa",ref:"CR-05",metal:"Plata",cat:"Cierres",size:"5 mm",price:0.80,icon:"⚪"},
-{name:"Cadena eslabón",ref:"CAD-01",metal:"Plata",cat:"Cadena",size:"2 mm",price:2.50,icon:"⛓️"},
-{name:"Cadena fina",ref:"CAD-02",metal:"Oro",cat:"Cadena",size:"1.2 mm",price:8.00,icon:"〰️"},
-{name:"Broche para medalla",ref:"MED-B-01",metal:"Plata",cat:"Medallas",size:"12 mm",price:1.80,icon:"✝️"},
-{name:"Pasador para medalla",ref:"MED-P-01",metal:"Plata",cat:"Medallas",size:"10 mm",price:1.20,icon:"📿"},
-{name:"Broche joyería",ref:"BR-10",metal:"Oro",cat:"Broches",size:"10 mm",price:12.00,icon:"✨"}
+{name:"Anilla redonda 3 mm",ref:"AN-03",metal:"Plata",cat:"Anillas",size:"Ø 3 mm",price:.18,photo:"https://i.etsystatic.com/5990471/r/il/37bda8/2859413209/il_794xN.2859413209_5pgf.jpg"},
+{name:"Anilla redonda 5 mm",ref:"AN-05",metal:"Plata",cat:"Anillas",size:"Ø 5 mm",price:.25,photo:"https://i.etsystatic.com/5990471/r/il/37bda8/2859413209/il_794xN.2859413209_5pgf.jpg"},
+{name:"Anilla redonda 7 mm",ref:"AN-07",metal:"Plata",cat:"Anillas",size:"Ø 7 mm",price:.35,photo:"https://i.etsystatic.com/5990471/r/il/37bda8/2859413209/il_794xN.2859413209_5pgf.jpg"},
+{name:"Anilla redonda 12 mm",ref:"AN-12-G",metal:"Oro",cat:"Anillas",size:"Ø 12 mm · hilo 2 mm",price:4.50,photo:"https://www.mycraftgenie.com.au/cdn/shop/files/JR053_Light_Goldjpg.jpg?v=1743475034"},
+{name:"Cierre mosquetón",ref:"CM-10",metal:"Plata",cat:"Cierres",size:"10 mm",price:1.50,photo:"https://i.ebayimg.com/images/g/30AAAOSwGRtnPkD-/s-l400.jpg"},
+{name:"Cierre langosta",ref:"CL-08",metal:"Oro",cat:"Cierres",size:"8 mm",price:6.50,photo:"https://dandelion-antiques.co.uk/cdn/shop/files/photo_4_2025-03-11_14-56-22.jpg?v=1741771691&width=720"},
+{name:"Reasa / cierre de muelle",ref:"RE-06",metal:"Plata",cat:"Reasas",size:"6 mm",price:.80,photo:"https://i.ebayimg.com/images/g/99sAAOSw9AVno39U/s-l400.jpg"},
+{name:"Reasa grande",ref:"RE-18",metal:"Plata",cat:"Reasas",size:"18 mm",price:4.50,photo:"https://i.etsystatic.com/41925308/r/il/2e470d/5511096274/il_1080xN.5511096274_9htz.jpg"},
+{name:"Cadena eslabón fina",ref:"CAD-01",metal:"Plata",cat:"Cadena",size:"aprox. 3 × 2,4 × 0,6 mm",price:2.50,photo:"https://i5.walmartimages.com/asr/6abf979a-4fd9-45c0-9e8f-9c789c3b86ba.e16ef1cb4d27a80f6c48301b3ee7404f.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768"},
+{name:"Terminal para cordón",ref:"TER-06",metal:"Plata",cat:"Terminales",size:"6 mm · Ø interior 2,4 mm",price:.90,photo:"https://www.kernowcraft.com/cdn/shop/files/43359.jpg?v=1774526404&width=1200"},
+{name:"Gancho de pendiente",ref:"G-PEN-01",metal:"Plata",cat:"Ganchos",size:"modelo abierto",price:.65,photo:"https://liveplatforms-production.b-cdn.net/tenants/gr/uploads/images/2960000-2964999/2962589/b0841b31-76eb-41e8-9b85-6412b865dbde.jpg"},
+{name:"Bail / asa para colgante",ref:"BAIL-01",metal:"Plata",cat:"Chatones",size:"modelo estándar",price:1.10,photo:"https://i.etsystatic.com/39409858/c/1416/1416/811/369/il/bf7cc5/5157908605/il_600x600.5157908605_5rfw.jpg"},
+{name:"Bead cap floral",ref:"BC-10",metal:"Plata",cat:"Beads",size:"para bola de 10 mm",price:1.20,photo:"https://i.etsystatic.com/28059689/r/il/dd883f/3094906268/il_fullxfull.3094906268_i7t4.jpg"},
+{name:"Cierre T / toggle",ref:"TOG-01",metal:"Plata",cat:"Broches",size:"aro + barra",price:2.80,photo:"https://www.kerrieberrie.co.uk/cdn/shop/products/Kerrie-Berrie-Jewellery-Making-Supplies-S.SToggleClasp_9.60Each_Bothparts_3.jpg?v=1619020244"},
+{name:"Broche de reasa grande",ref:"BR-01",metal:"Plata",cat:"Broches",size:"10–14 mm",price:2.20,photo:"https://blogstudio.s3.amazonaws.com/metalsmith-society/ea46c06aad98cf6bb1a8666b2d9d3337.jpeg"}
 ];
+
 function save(){localStorage.setItem(K.fits,JSON.stringify(custom));localStorage.setItem(K.quotes,JSON.stringify(quotes));localStorage.setItem(K.prices,JSON.stringify(prices))}
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$(v).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="catalog")renderCatalog();if(v==="saved")renderQuotes();if(v==="home")renderHome()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
-function renderCatalog(){let s=($("catalogSearch").value||"").toLowerCase(),m=$("catalogMetal").value,c=$("catalogCategory").value;let arr=[...built,...custom].filter(f=>(!m||f.metal===m)&&(!c||f.cat===c)&&[f.name,f.ref,f.metal,f.cat,f.size].join(" ").toLowerCase().includes(s));$("catalogGrid").innerHTML=arr.map((f,i)=>`<div class="tile">${f.photo?`<img src="${f.photo}">`:`<div class="ph">${f.icon||"🔩"}</div>`}<div class="tilebody"><h3>${f.name}</h3><span class="tag">${f.metal}</span><span class="tag">${f.cat}</span><div class="muted">Ref. ${f.ref} · ${f.size}</div><div class="price">${money(f.price)} / ud.</div><button class="btn dark wide" data-use="${i}">Usar en presupuesto</button></div></div>`).join("")||'<div class="empty">No hay resultados.</div>';document.querySelectorAll("[data-use]").forEach((b)=>b.onclick=()=>{let f=arr[Number(b.dataset.use)];materials.push({...f,id:Date.now()+Math.random()});renderMaterials();show("quote");calc()})}
+function renderCatalog(){let s=($("catalogSearch").value||"").toLowerCase(),m=$("catalogMetal").value,c=$("catalogCategory").value;let arr=[...built,...custom].filter(f=>(!m||f.metal===m)&&(!c||f.cat===c)&&[f.name,f.ref,f.metal,f.cat,f.size].join(" ").toLowerCase().includes(s));$("catalogGrid").innerHTML=arr.map((f,i)=>`<div class="tile">${f.photo?`<img src="${f.photo}" loading="lazy" alt="${f.name}">`:`<div class="ph">${f.icon||"🔩"}</div>`}<div class="tilebody"><h3>${f.name}</h3><span class="tag">${f.metal}</span><span class="tag">${f.cat}</span><div class="muted">Ref. ${f.ref} · ${f.size}</div><div class="price">${money(f.price)} / ud.</div><button class="btn dark wide" data-use="${i}">➕ Usar en presupuesto</button></div></div>`).join("")||'<div class="empty">No hay resultados.</div>';document.querySelectorAll("[data-use]").forEach(b=>b.onclick=()=>{let f=arr[Number(b.dataset.use)];materials.push({...f,id:Date.now()+Math.random(),qty:1});renderMaterials();show("quote");calc()})}
 ["catalogSearch","catalogMetal","catalogCategory"].forEach(id=>$(id).addEventListener("input",renderCatalog));
-function renderMaterials(){if(!materials.length){$("materials").innerHTML='<div class="empty">No has añadido materiales.</div>';return}$("materials").innerHTML=materials.map((m,i)=>`<div class="material"><div class="mhead"><b>${m.name}</b><button class="btn red" data-del="${i}">Eliminar</button></div><div class="row"><div><label>Material</label><input value="${m.metal}" disabled></div><div><label>Medidas</label><input value="${m.size||""}" disabled></div></div><label>Precio</label><input data-price="${i}" type="number" step=".01" value="${m.price||0}"></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{materials.splice(+b.dataset.del,1);renderMaterials();calc()});document.querySelectorAll("[data-price]").forEach(x=>x.oninput=()=>{materials[+x.dataset.price].price=Number(x.value)||0;calc()})}
-$("addMaterial").onclick=()=>{materials.push({name:"Material",metal:"Plata",size:"",price:0});renderMaterials();calc()};
+function renderMaterials(){if(!materials.length){$("materials").innerHTML='<div class="empty">No has añadido materiales ni fornituras.</div>';return}$("materials").innerHTML=materials.map((m,i)=>`<div class="material"><div class="mhead"><b>${m.name}</b><button class="btn red" data-del="${i}">Eliminar</button></div><div class="mgrid">${m.photo?`<img class="photo" src="${m.photo}" alt="">`:`<div class="photo placeholder">${m.icon||"🔩"}</div>`}<div><div class="row"><div><label>Material</label><input value="${m.metal||"Plata"}" disabled></div><div><label>Medidas</label><input value="${m.size||""}" disabled></div></div><div class="row"><div><label>Cantidad</label><input data-qty="${i}" type="number" min="1" step="1" value="${m.qty||1}"></div><div><label>Precio/unidad (€)</label><input data-price="${i}" type="number" step=".01" value="${m.price||0}"></div></div></div></div></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{materials.splice(+b.dataset.del,1);renderMaterials();calc()});document.querySelectorAll("[data-price]").forEach(x=>x.oninput=()=>{materials[+x.dataset.price].price=Number(x.value)||0;calc()});document.querySelectorAll("[data-qty]").forEach(x=>x.oninput=()=>{materials[+x.dataset.qty].qty=Math.max(1,Number(x.value)||1);calc()})}
+$("addMaterial").onclick=()=>{materials.push({name:"Material",metal:"Plata",size:"",price:0,qty:1});renderMaterials();calc()};
 $("chooseFitting").onclick=()=>show("catalog");
-function calc(){let mat=materials.reduce((a,m)=>a+(Number(m.price)||0),0),lab=Number($("qlabor").value)||0,disc=Number($("qdiscount").value)||0,total=Math.max(0,mat+lab-disc);$("sumMaterials").textContent=money(mat);$("sumLabor").textContent=money(lab);$("sumTotal").textContent=money(total);$("sumProfit").textContent=money(Math.max(0,total-mat));return {mat,lab,disc,total}}
+function calc(){let mat=materials.reduce((a,m)=>a+(Number(m.price)||0)*(Number(m.qty)||1),0),lab=Number($("qlabor").value)||0,disc=Number($("qdiscount").value)||0,total=Math.max(0,mat+lab-disc);$("sumMaterials").textContent=money(mat);$("sumLabor").textContent=money(lab);$("sumTotal").textContent=money(total);$("sumProfit").textContent=money(Math.max(0,total-mat));return {mat,lab,disc,total}}
 ["qlabor","qdiscount"].forEach(id=>$(id).oninput=calc);
-function clearQuote(){$("qnum").value="P-"+String(quotes.length+1).padStart(3,"0");$("qdate").value=new Date().toISOString().slice(0,10);["qclient","qphone","qtown","qdesc","qlabor","qdiscount"].forEach(id=>$(id).value="");materials=[];renderMaterials();calc()}
+function clearQuote(){$("qnum").value="P-"+String(quotes.length+1).padStart(3,"0");$("qdate").value=new Date().toISOString().slice(0,10);["qclient","qphone","qtown","qdesc","qlabor","qdiscount"].forEach(id=>$(id).value="");materials=[];renderMaterials();$("qwork").value="";document.querySelectorAll(".task input").forEach(x=>x.checked=false);currentStatus="Pendiente";document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x.dataset.status==="Pendiente"));calc()}
+
+let currentStatus="Pendiente";
+document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{currentStatus=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b))});
+function getTasks(){return [...document.querySelectorAll('.task input:checked')].map(x=>x.value)}
+
 $("newQuote").onclick=()=>{clearQuote();show("quote")};$("goCatalog").onclick=()=>show("catalog");
-$("saveQuote").onclick=()=>{let t=calc();quotes.unshift({num:$("qnum").value,date:$("qdate").value,client:$("qclient").value,phone:$("qphone").value,town:$("qtown").value,desc:$("qdesc").value,materials:[...materials],total:t.total,status:"Pendiente"});save();alert("Presupuesto guardado.");show("saved")};
+$("saveQuote").onclick=()=>{let t=calc();quotes.unshift({num:$("qnum").value,date:$("qdate").value,client:$("qclient").value,phone:$("qphone").value,town:$("qtown").value,desc:$("qdesc").value,materials:[...materials],tasks:getTasks(),work:$("qwork").value,total:t.total,status:currentStatus});save();alert("Presupuesto guardado.");show("saved")};
 $("printQuote").onclick=()=>window.print();
-function renderQuotes(){$("savedList").innerHTML=quotes.length?quotes.map((q,i)=>`<div class="quote"><div><b>${q.num}</b><div>${q.client||"Sin cliente"} · ${q.date}</div></div><b>${money(q.total)}</b></div>`).join(""):'<div class="empty">No hay presupuestos.</div>'}
+function renderQuotes(){$("savedList").innerHTML=quotes.length?quotes.map((q,i)=>`<div class="quote"><div><b>${q.num}</b><div>${q.client||"Sin cliente"} · ${q.date}</div><div class="muted">${(q.tasks||[]).join(" · ")||"Sin tareas indicadas"}</div>${q.work?`<div>${q.work}</div>`:""}</div><div><span class="badge">${q.status||"Pendiente"}</span><br><b>${money(q.total)}</b></div></div>`).join(""):'<div class="empty">No hay presupuestos.</div>'}
 function renderHome(){let n=quotes.length; $("recentQuotes").innerHTML=n?quotes.slice(0,5).map(q=>`<div class="quote"><div>${q.num} · ${q.client||"Sin cliente"}</div><b>${money(q.total)}</b></div>`).join(""):'<div class="empty">Aún no hay presupuestos.</div>'}
 let photo="";$("fPhoto").onchange=e=>{let f=e.target.files?.[0];if(!f)return;let r=new FileReader();r.onload=()=>{photo=r.result;$("photoPreview").src=photo;$("photoPreview").classList.remove("hidden")};r.readAsDataURL(f)};
 $("saveFitting").onclick=()=>{if(!$("fName").value.trim())return alert("Pon un nombre.");custom.unshift({name:$("fName").value.trim(),ref:$("fRef").value.trim()||"PROPIA",metal:$("fMetal").value,cat:$("fCategory").value,size:$("fSize").value||"Sin medida",price:Number($("fPrice").value)||0,photo});save();photo="";["fName","fRef","fSize","fPrice"].forEach(id=>$(id).value="");$("fPhoto").value="";$("photoPreview").classList.add("hidden");renderCatalog();alert("Fornitura guardada.")};
